@@ -1,0 +1,54 @@
+body{
+    background-color:#bed1e0;
+    font-family:Arial, sans-serif;
+}
+
+h1{
+    color:#0051ff;
+    text-align:center;
+    font-family:Georgia, serif;
+
+}
+
+.intro{
+    padding:20px;
+}
+
+.teams{
+    background:rgb(233, 239, 247);
+    margin:20px;
+    padding:20px;
+    border-color:#002E5D;
+    border-width:2px;
+    border-style:solid;
+}
+
+.footer{
+    text-align:center;
+    margin-top:40px;
+}
+
+.game{
+    text-align:center;
+    margin-top:20px;
+    background:rgb(233, 239, 247);
+    margin:20px;
+    padding:20px;
+    border-color:#002E5D;
+    border-width:2px;
+    border-style:solid;
+
+}
+
+.images{
+    padding:20px;
+}
+
+
+.video{
+    padding:20px;
+}
+
+.tableau{
+    padding:20px;
+}

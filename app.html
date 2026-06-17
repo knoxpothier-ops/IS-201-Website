@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BYU Football Attendance Challenge</title>
+
+    <style>
+
+        body{
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: #002E5D;
+            color: white;
+            text-align: center;
+            padding-top: 50px;
+        }
+
+        .container{
+            background-color: white;
+            color: black;
+            width: 600px;
+            margin: auto;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 0 20px rgba(0,0,0,.3);
+        }
+
+        h1{
+            color: #002E5D;
+        }
+
+        input{
+            padding: 10px;
+            width: 180px;
+            font-size: 18px;
+            text-align: center;
+        }
+
+        button{
+            padding: 10px 20px;
+            margin: 10px;
+            background-color: #002E5D;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover{
+            background-color: #004B93;
+        }
+
+        #message{
+            margin-top: 20px;
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        #attempts{
+            margin-top: 10px;
+            color: gray;
+        }
+
+        .logo{
+            font-size: 50px;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="logo">🏈</div>
+
+    <h1>BYU Football Attendance Challenge</h1>
+
+    <p>
+        Imagine you're at LaVell Edwards Stadium.
+        Guess the attendance for today's BYU football game!
+    </p>
+
+    <p>
+        Enter a number between <strong>50,000 and 65,000</strong>.
+    </p>
+
+    <input type="number" id="guessBox">
+
+    <br>
+
+    <button onclick="checkGuess()">Submit Guess</button>
+    <button onclick="newGame()">New Game</button>
+
+    <div id="message"></div>
+
+    <div id="attempts">
+        Guesses: 0
+    </div>
+
+</div>
+
+<script>
+
+    let attendance =
+        Math.floor(Math.random() * 15001) + 50000;
+
+    let guesses = 0;
+
+    function checkGuess(){
+
+        let userGuess =
+            Number(document.getElementById("guessBox").value);
+
+        guesses++;
+
+        document.getElementById("attempts").innerHTML =
+            "Guesses: " + guesses;
+
+        if(userGuess < attendance){
+
+            document.getElementById("message").innerHTML =
+                "⬆️ More fans showed up! Go Cougs!";
+
+        }
+
+        else if(userGuess > attendance){
+
+            document.getElementById("message").innerHTML =
+                "⬇️ Too many fans! Lower your guess.";
+
+        }
+
+        else{
+
+            document.getElementById("message").innerHTML =
+                "🎉 Touchdown! You guessed the attendance of "
+                + attendance +
+                " in " + guesses + " guesses!";
+
+        }
+
+    }
+
+    function newGame(){
+
+        attendance =
+            Math.floor(Math.random() * 15001) + 50000;
+
+        guesses = 0;
+
+        document.getElementById("message").innerHTML = "";
+        document.getElementById("attempts").innerHTML =
+            "Guesses: 0";
+
+        document.getElementById("guessBox").value = "";
+
+    }
+
+</script>
+
+</body>
+</html>
